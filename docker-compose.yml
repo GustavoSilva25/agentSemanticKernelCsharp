@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mysql:8
+    container_name: ProductDb
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=adm1234
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+# config ollama gpu AMD
+  ollama:
+    image: ollama/ollama:rocm
+    container_name: ollama
+    restart: unless-stoped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/ollama
+    devices:
+      - /dev/kfd
+      - /dev/dri
+
+volumes:
+  db_data:
+  ollama:
